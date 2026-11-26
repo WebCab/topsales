@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { pgTable, text, integer, boolean } from "drizzle-orm/pg-core";
 
-export const users = sqliteTable("users", {
+export const users = pgTable("users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
@@ -11,23 +11,23 @@ export const users = sqliteTable("users", {
     .default("customer"),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
   updatedAt: integer("updated_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const categories = sqliteTable("categories", {
+export const categories = pgTable("categories", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   description: text("description"),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const products = sqliteTable("products", {
+export const products = pgTable("products", {
   id: text("id").primaryKey(),
   title: text("title").notNull(),
   slug: text("slug").notNull().unique(),
@@ -40,29 +40,29 @@ export const products = sqliteTable("products", {
   imageUrl: text("image_url").notNull(),
   images: text("images").notNull().default("[]"),
   stockQuantity: integer("stock_quantity").notNull().default(0),
-  isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
+  isActive: boolean("is_active").notNull().default(true),
   sku: text("sku").notNull().unique(),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
   updatedAt: integer("updated_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const carts = sqliteTable("carts", {
+export const carts = pgTable("carts", {
   id: text("id").primaryKey(),
   userId: text("user_id").references(() => users.id, { onDelete: "cascade" }),
   sessionToken: text("session_token").notNull().unique(),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
   updatedAt: integer("updated_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const cartItems = sqliteTable("cart_items", {
+export const cartItems = pgTable("cart_items", {
   id: text("id").primaryKey(),
   cartId: text("cart_id")
     .notNull()
@@ -73,13 +73,13 @@ export const cartItems = sqliteTable("cart_items", {
   quantity: integer("quantity").notNull().default(1),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
   updatedAt: integer("updated_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const orders = sqliteTable("orders", {
+export const orders = pgTable("orders", {
   id: text("id").primaryKey(),
   orderNumber: text("order_number").notNull().unique(),
   userId: text("user_id").references(() => users.id),
@@ -104,13 +104,13 @@ export const orders = sqliteTable("orders", {
   shippingAddress: text("shipping_address").notNull(),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
   updatedAt: integer("updated_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
-export const orderItems = sqliteTable("order_items", {
+export const orderItems = pgTable("order_items", {
   id: text("id").primaryKey(),
   orderId: text("order_id")
     .notNull()
@@ -122,7 +122,7 @@ export const orderItems = sqliteTable("order_items", {
   totalInCents: integer("total_in_cents").notNull(),
   createdAt: integer("created_at")
     .notNull()
-    .default(sql`(unixepoch())`),
+    .default(sql`extract(epoch from now())::integer`),
 });
 
 export type User = typeof users.$inferSelect;

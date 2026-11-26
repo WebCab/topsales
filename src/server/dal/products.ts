@@ -1,5 +1,5 @@
 import { db, products, categories, type Product, type Category, type NewProduct } from "@/db";
-import { eq, and, like, or, desc, asc, sql } from "drizzle-orm";
+import { eq, and, ilike, or, desc, asc, sql } from "drizzle-orm";
 import crypto from "crypto";
 
 export interface GetProductsParams {
@@ -31,9 +31,9 @@ export async function getProducts(params: GetProductsParams = {}) {
     const searchPattern = `%${query.trim()}%`;
     conditions.push(
       or(
-        like(products.title, searchPattern),
-        like(products.description, searchPattern),
-        like(products.sku, searchPattern)
+        ilike(products.title, searchPattern),
+        ilike(products.description, searchPattern),
+        ilike(products.sku, searchPattern)
       )
     );
   }

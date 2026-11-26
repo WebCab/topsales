@@ -1,4 +1,4 @@
-import { db, orders, orderItems, products, type Order, type OrderItem } from "@/db";
+import { withTransaction, db, orders, orderItems, products, type Order, type OrderItem } from "@/db";
 import { eq, desc, and } from "drizzle-orm";
 import crypto from "crypto";
 import { generateOrderNumber } from "@/lib/utils";
@@ -70,7 +70,7 @@ export async function createOrderFromStripe(params: CreateOrderParams): Promise<
   const orderNumber = generateOrderNumber();
   const now = Math.floor(Date.now() / 1000);
 
-  const newOrder = await db.transaction(async (tx) => {
+  const newOrder = await withTransaction(async (tx) => {
     const [insertedOrder] = await tx
       .insert(orders)
       .values({
