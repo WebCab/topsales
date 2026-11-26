@@ -1,18 +1,13 @@
-import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
+import {
+  AUTH_COOKIE_NAME,
+  signSessionToken,
+  verifySessionToken,
+  type SessionPayload,
+} from "./session-token";
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "default_development_secret_key_32_chars_min!!"
-);
-const AUTH_COOKIE_NAME = "topsales_auth_token";
-
-export interface SessionPayload {
-  userId: string;
-  email: string;
-  role: "customer" | "admin";
-  name: string;
-}
+export { signSessionToken, verifySessionToken, type SessionPayload };
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = await bcrypt.genSalt(10);
@@ -21,28 +16,6 @@ export async function hashPassword(password: string): Promise<string> {
 
 export async function verifyPassword(password: string, hash: string): Promise<boolean> {
   return bcrypt.compare(password, hash);
-}
-
-export async function signSessionToken(payload: SessionPayload): Promise<string> {
-  return new SignJWT({ ...payload })
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(JWT_SECRET);
-}
-
-export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
-  try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
-    return {
-      userId: payload.userId as string,
-      email: payload.email as string,
-      role: payload.role as "customer" | "admin",
-      name: payload.name as string,
-    };
-  } catch {
-    return null;
-  }
 }
 
 export async function getCurrentUser(): Promise<SessionPayload | null> {

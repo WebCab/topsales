@@ -72,11 +72,18 @@ export default async function AdminDashboardPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">Recent Customer Orders</h2>
-          <Link href="/admin/orders">
-            <Button variant="outline" size="sm">
-              View All Orders <ArrowRight className="w-3.5 h-3.5 ml-1" />
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/admin/tracking">
+              <Button variant="primary" size="sm">
+                Manage Tracking <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </Link>
+            <Link href="/admin/orders">
+              <Button variant="outline" size="sm">
+                View All Orders <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -85,6 +92,7 @@ export default async function AdminDashboardPage() {
               <tr>
                 <th className="px-5 py-3.5">Order #</th>
                 <th className="px-5 py-3.5">Customer</th>
+                <th className="px-5 py-3.5">Tracking</th>
                 <th className="px-5 py-3.5">Date</th>
                 <th className="px-5 py-3.5">Status</th>
                 <th className="px-5 py-3.5">Total</th>
@@ -93,10 +101,17 @@ export default async function AdminDashboardPage() {
             <tbody className="divide-y divide-slate-100">
               {orders.slice(0, 5).map((order) => (
                 <tr key={order.id} className="hover:bg-slate-50/50">
-                  <td className="px-5 py-3.5 font-bold text-slate-900">{order.orderNumber}</td>
+                  <td className="px-5 py-3.5 font-bold text-slate-900">
+                    <Link href={`/admin/tracking/${order.id}`} className="hover:text-emerald-600">
+                      {order.orderNumber}
+                    </Link>
+                  </td>
                   <td className="px-5 py-3.5">
                     <p className="font-medium text-slate-900">{order.customerName}</p>
                     <p className="text-slate-400">{order.customerEmail}</p>
+                  </td>
+                  <td className="px-5 py-3.5 font-mono text-[11px] text-slate-600">
+                    {order.trackingNumber || "Unassigned"}
                   </td>
                   <td className="px-5 py-3.5 text-slate-500">{formatDate(order.createdAt)}</td>
                   <td className="px-5 py-3.5 capitalize">

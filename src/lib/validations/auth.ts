@@ -10,10 +10,18 @@ export const registerSchema = z.object({
     .regex(/[0-9]/, "Password must contain at least one number"),
 });
 
+export const adminRegisterSchema = registerSchema.extend({
+  inviteCode: z.string().min(1, "Admin access code is required"),
+});
+
+export const createAdminAccountSchema = registerSchema;
+
 export const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(1, "Password is required"),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type AdminRegisterInput = z.infer<typeof adminRegisterSchema>;
+export type CreateAdminAccountInput = z.infer<typeof createAdminAccountSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

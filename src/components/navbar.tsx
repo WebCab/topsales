@@ -37,6 +37,9 @@ export async function Navbar() {
               <Link href="/products?category=home" className="hover:text-emerald-600 transition-colors">
                 Home & Living
               </Link>
+              <Link href="/track" className="hover:text-emerald-600 transition-colors">
+                Track Order
+              </Link>
             </nav>
           </div>
 

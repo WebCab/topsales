@@ -5,7 +5,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { getOrderWithItems } from "@/server/dal/orders";
 import { formatPrice, formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Package, MapPin } from "lucide-react";
+import { TrackingTimeline } from "@/components/tracking/tracking-timeline";
+import { ArrowLeft, Package, MapPin, Truck, ExternalLink } from "lucide-react";
 
 interface OrderDetailPageProps {
   params: Promise<{
@@ -117,6 +118,34 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             <p>{order.shippingAddressParsed.country}</p>
           </div>
         </div>
+      </div>
+
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <Truck className="w-4 h-4 text-emerald-600" /> Shipment &amp; Live Tracking
+          </h2>
+          {order.trackingNumber && (
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <span className="font-semibold text-slate-700">
+                {order.carrier || "Carrier"}:{" "}
+                <span className="font-mono text-emerald-700">{order.trackingNumber}</span>
+              </span>
+              {order.trackingUrl && (
+                <a
+                  href={order.trackingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-emerald-600 font-semibold hover:underline"
+                >
+                  Carrier Site <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        <TrackingTimeline events={order.trackingEvents} />
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { db, users, categories, products, orders, orderItems } from "./index";
+import { db, users, categories, products, orders, orderItems, trackingEvents } from "./index";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { generateOrderNumber } from "../lib/utils";
@@ -13,6 +13,7 @@ async function seed() {
   const adminId = crypto.randomUUID();
   const customerId = crypto.randomUUID();
 
+  await db.delete(trackingEvents);
   await db.delete(orderItems);
   await db.delete(orders);
   await db.delete(products);
@@ -229,6 +230,12 @@ async function seed() {
     taxInCents: 2000,
     shippingInCents: 0,
     totalInCents: 26999,
+    carrier: "FedEx Express",
+    trackingNumber: "FDX-8849201475",
+    trackingUrl: "https://www.fedex.com/fedextrack/?trknbr=FDX-8849201475",
+    estimatedDelivery: now - 86400,
+    shippedAt: now - 86400 * 2,
+    deliveredAt: now - 86400,
     shippingAddress: JSON.stringify({
       line1: "742 Evergreen Terrace",
       city: "Springfield",
@@ -237,7 +244,7 @@ async function seed() {
       country: "US",
     }),
     createdAt: now - 86400 * 3,
-    updatedAt: now - 86400 * 3,
+    updatedAt: now - 86400,
   });
 
   await db.insert(orderItems).values({
@@ -250,6 +257,53 @@ async function seed() {
     totalInCents: sampleProducts[0].priceInCents,
     createdAt: now - 86400 * 3,
   });
+
+  await db.insert(trackingEvents).values([
+    {
+      id: crypto.randomUUID(),
+      orderId: sampleOrderId,
+      status: "processing",
+      title: "Order Confirmed & Packed",
+      location: "Portland Fulfillment Center, OR",
+      notes: "Quality inspection passed and label generated.",
+      updatedBy: adminId,
+      occurredAt: now - 86400 * 3,
+      createdAt: now - 86400 * 3,
+    },
+    {
+      id: crypto.randomUUID(),
+      orderId: sampleOrderId,
+      status: "shipped",
+      title: "Picked Up by Carrier",
+      location: "Portland, OR",
+      notes: "Handed over to FedEx Express courier.",
+      updatedBy: adminId,
+      occurredAt: now - 86400 * 2,
+      createdAt: now - 86400 * 2,
+    },
+    {
+      id: crypto.randomUUID(),
+      orderId: sampleOrderId,
+      status: "in_transit",
+      title: "Arrived at Regional Sort Facility",
+      location: "Eugene, OR",
+      notes: "Package cleared regional sorting.",
+      updatedBy: adminId,
+      occurredAt: now - 86400 * 1.5,
+      createdAt: now - 86400 * 1.5,
+    },
+    {
+      id: crypto.randomUUID(),
+      orderId: sampleOrderId,
+      status: "delivered",
+      title: "Delivered to Front Porch",
+      location: "Springfield, OR",
+      notes: "Signed by recipient.",
+      updatedBy: adminId,
+      occurredAt: now - 86400,
+      createdAt: now - 86400,
+    },
+  ]);
 
   console.log(` Sample order #${sampleOrderNumber} created.`);
   console.log(" Seeding completed successfully!");

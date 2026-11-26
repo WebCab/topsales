@@ -9,6 +9,7 @@ import {
   cartItems,
   orders,
   orderItems,
+  trackingEvents,
 } from "./schema";
 
 const schema = {
@@ -19,6 +20,7 @@ const schema = {
   cartItems,
   orders,
   orderItems,
+  trackingEvents,
 };
 
 function getDatabaseUrl(): string {
@@ -77,6 +79,7 @@ export {
   cartItems,
   orders,
   orderItems,
+  trackingEvents,
   type User,
   type NewUser,
   type Category,
@@ -86,4 +89,6 @@ export {
   type CartItem,
   type Order,
   type OrderItem,
+  type TrackingEvent,
+  type NewTrackingEvent,
 } from "./schema";

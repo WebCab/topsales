@@ -26,11 +26,12 @@ export default async function AdminOrdersPage() {
               <tr>
                 <th className="px-5 py-3.5">Order Number</th>
                 <th className="px-5 py-3.5">Customer</th>
+                <th className="px-5 py-3.5">Tracking</th>
                 <th className="px-5 py-3.5">Date</th>
                 <th className="px-5 py-3.5">Payment</th>
                 <th className="px-5 py-3.5">Fulfillment Status</th>
                 <th className="px-5 py-3.5">Total</th>
-                <th className="px-5 py-3.5 text-right">View</th>
+                <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -42,6 +43,16 @@ export default async function AdminOrdersPage() {
                   <td className="px-5 py-3.5">
                     <p className="font-semibold text-slate-900">{order.customerName}</p>
                     <p className="text-slate-400">{order.customerEmail}</p>
+                  </td>
+                  <td className="px-5 py-3.5">
+                    {order.trackingNumber ? (
+                      <div>
+                        <p className="font-medium text-slate-700">{order.carrier || "Carrier"}</p>
+                        <p className="font-mono text-[11px] text-emerald-700">{order.trackingNumber}</p>
+                      </div>
+                    ) : (
+                      <span className="text-slate-400">Not assigned</span>
+                    )}
                   </td>
                   <td className="px-5 py-3.5 text-slate-500">{formatDate(order.createdAt)}</td>
                   <td className="px-5 py-3.5">
@@ -56,11 +67,18 @@ export default async function AdminOrdersPage() {
                     {formatPrice(order.totalInCents)}
                   </td>
                   <td className="px-5 py-3.5 text-right">
-                    <Link href={`/account/orders/${order.id}`}>
-                      <Button variant="outline" size="sm" className="h-7 px-2">
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </Link>
+                    <div className="inline-flex items-center gap-1.5">
+                      <Link href={`/admin/tracking/${order.id}`}>
+                        <Button variant="primary" size="sm" className="h-7 px-2.5 text-[11px]">
+                          Track
+                        </Button>
+                      </Link>
+                      <Link href={`/account/orders/${order.id}`}>
+                        <Button variant="outline" size="sm" className="h-7 px-2">
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </Button>
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               ))}

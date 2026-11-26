@@ -131,6 +131,21 @@ export function Footer() {
                   Order Management
                 </Link>
               </li>
+              <li>
+                <Link href="/admin/tracking" className="hover:text-amber-400 transition-colors">
+                  Tracking Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin/login" className="hover:text-amber-400 transition-colors">
+                  Admin Sign In
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin/register" className="hover:text-amber-400 transition-colors">
+                  Admin Sign Up
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

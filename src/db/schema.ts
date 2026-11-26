@@ -102,6 +102,12 @@ export const orders = pgTable("orders", {
   shippingInCents: integer("shipping_in_cents").notNull().default(0),
   totalInCents: integer("total_in_cents").notNull(),
   shippingAddress: text("shipping_address").notNull(),
+  carrier: text("carrier"),
+  trackingNumber: text("tracking_number"),
+  trackingUrl: text("tracking_url"),
+  estimatedDelivery: integer("estimated_delivery"),
+  shippedAt: integer("shipped_at"),
+  deliveredAt: integer("delivered_at"),
   createdAt: integer("created_at")
     .notNull()
     .default(sql`extract(epoch from now())::integer`),
@@ -125,6 +131,35 @@ export const orderItems = pgTable("order_items", {
     .default(sql`extract(epoch from now())::integer`),
 });
 
+export const trackingEvents = pgTable("tracking_events", {
+  id: text("id").primaryKey(),
+  orderId: text("order_id")
+    .notNull()
+    .references(() => orders.id, { onDelete: "cascade" }),
+  status: text("status", {
+    enum: [
+      "pending",
+      "processing",
+      "shipped",
+      "in_transit",
+      "out_for_delivery",
+      "delivered",
+      "exception",
+      "cancelled",
+    ],
+  }).notNull(),
+  title: text("title").notNull(),
+  location: text("location"),
+  notes: text("notes"),
+  updatedBy: text("updated_by").references(() => users.id, { onDelete: "set null" }),
+  occurredAt: integer("occurred_at")
+    .notNull()
+    .default(sql`extract(epoch from now())::integer`),
+  createdAt: integer("created_at")
+    .notNull()
+    .default(sql`extract(epoch from now())::integer`),
+});
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type Category = typeof categories.$inferSelect;
@@ -134,3 +169,5 @@ export type Cart = typeof carts.$inferSelect;
 export type CartItem = typeof cartItems.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type OrderItem = typeof orderItems.$inferSelect;
+export type TrackingEvent = typeof trackingEvents.$inferSelect;
+export type NewTrackingEvent = typeof trackingEvents.$inferInsert;
