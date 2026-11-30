@@ -53,6 +53,7 @@ async function seed() {
       name: "Electronics",
       slug: "electronics",
       description: "Cutting-edge audio, computing, and smart accessories",
+      imageUrl: "/images/categories/electronics.jpg",
       createdAt: now,
     },
     {
@@ -60,6 +61,7 @@ async function seed() {
       name: "Apparel",
       slug: "apparel",
       description: "Premium sustainable fashion and urban everyday essentials",
+      imageUrl: "/images/categories/apparel.jpg",
       createdAt: now,
     },
     {
@@ -67,6 +69,7 @@ async function seed() {
       name: "Home & Living",
       slug: "home",
       description: "Modern minimalist home goods and ambient desk accessories",
+      imageUrl: "/images/categories/home.jpg",
       createdAt: now,
     },
     {
@@ -74,6 +77,7 @@ async function seed() {
       name: "Footwear",
       slug: "footwear",
       description: "Engineered performance sneakers and artisanal boots",
+      imageUrl: "/images/categories/footwear.jpg",
       createdAt: now,
     },
   ]);

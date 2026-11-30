@@ -22,6 +22,7 @@ export const categories = pgTable("categories", {
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   description: text("description"),
+  imageUrl: text("image_url"),
   createdAt: integer("created_at")
     .notNull()
     .default(sql`extract(epoch from now())::integer`),
